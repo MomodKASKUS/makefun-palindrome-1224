@@ -12,5 +12,6 @@ function longest(s: string): number {
   }
   return best;
 }
-const input = readFileSync(0, "utf8").replace(/\r\n/g, "\n").replace(/\n$/, "");
-console.log(input.split("\n").map(longest).join("\n"));
+const raw = readFileSync(0, "utf8").replace(/\r\n?/g, "\n");
+const input = raw.endsWith("\n") ? raw.slice(0, -1) : raw;
+if (raw.length > 0) console.log(input.split("\n").map(longest).join("\n"));
