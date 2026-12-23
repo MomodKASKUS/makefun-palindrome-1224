@@ -1,6 +1,7 @@
 // Longest palindromic substring length per input line, Manacher O(n).
 import { readFileSync } from "node:fs";
 function longest(s: string): number {
+  if (s.length <= 1) return s.length;
   const a = ["#", ...[...s].flatMap((c) => [c, "#"])];
   const n = a.length, p = new Int32Array(n);
   let center = 0, right = 0, best = 0;
